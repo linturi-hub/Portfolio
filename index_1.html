@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    
+    
+  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lakshmi Inturi — AI Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #F5F0E8; --cream-dark: #EDE6D6; --brown-light: #C4A882;
+    --brown-mid: #8B6B47; --brown-dark: #5C3D1E; --brown-deep: #3A2210;
+    --warm-white: #FDFAF5; --text-main: #2C1A0E; --text-secondary: #6B4C2A;
+    --text-muted: #9B7B56; --border: #D4BFA0; --border-light: #E8D9C4;
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--text-main); line-height: 1.6; padding: 2rem 1rem; }
+  .portfolio { max-width: 760px; margin: 0 auto; }
+
+  .header { background: var(--brown-deep); padding: 2.5rem 2rem; border-radius: 16px; margin-bottom: 1.5rem; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; top: -40px; right: -40px; width: 180px; height: 180px; border-radius: 50%; border: 1px solid rgba(196,168,130,0.15); }
+  .header::after { content: ''; position: absolute; bottom: -60px; left: 60px; width: 240px; height: 240px; border-radius: 50%; border: 1px solid rgba(196,168,130,0.08); }
+  .header-eyebrow { font-size: 11px; letter-spacing: 0.18em; color: var(--brown-light); text-transform: uppercase; margin-bottom: 0.75rem; }
+  .header-name { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 400; color: var(--cream); line-height: 1.2; margin-bottom: 0.4rem; }
+  .header-sub { font-size: 14px; color: var(--brown-light); font-weight: 300; letter-spacing: 0.04em; }
+  .header-tag { display: inline-block; margin-top: 1.25rem; padding: 6px 14px; background: rgba(196,168,130,0.15); border: 1px solid rgba(196,168,130,0.3); border-radius: 20px; font-size: 12px; color: var(--brown-light); letter-spacing: 0.06em; }
+
+  .toolbar { display:flex; justify-content: space-between; align-items:center; gap: 8px; margin-bottom: 1.25rem; flex-wrap: wrap; }
+  .nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nav-pill { padding: 7px 16px; border-radius: 20px; font-size: 13px; cursor: pointer; border: 1px solid var(--border); background: var(--warm-white); color: var(--text-secondary); font-family: 'Inter', sans-serif; transition: all 0.15s; }
+  .nav-pill:hover { background: var(--cream-dark); border-color: var(--brown-light); }
+  .nav-pill.active { background: var(--brown-dark); color: var(--cream); border-color: var(--brown-dark); }
+  .save-btn { padding: 7px 16px; border-radius: 20px; font-size: 13px; cursor: pointer; border: 1px solid var(--brown-dark); background: var(--brown-dark); color: var(--cream); font-family: 'Inter', sans-serif; }
+  .save-btn:hover { background: var(--brown-deep); }
+  .edit-hint { font-size: 11px; color: var(--text-muted); width: 100%; text-align: right; margin-top: 4px; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .artifact-card { background: var(--warm-white); border: 1px solid var(--border-light); border-radius: 16px; overflow: hidden; margin-bottom: 1.25rem; }
+  .artifact-header { padding: 1.25rem 1.5rem 1rem; border-bottom: 1px solid var(--border-light); display: flex; align-items: flex-start; gap: 1rem; }
+  .artifact-num { width: 32px; height: 32px; background: var(--brown-dark); color: var(--cream); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; flex-shrink: 0; margin-top: 2px; }
+  .artifact-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 400; color: var(--brown-deep); margin-bottom: 3px; }
+  .artifact-subtitle { font-size: 12px; color: var(--text-muted); letter-spacing: 0.04em; }
+  .artifact-body { padding: 1.25rem 1.5rem; }
+
+  .status { font-size: 11px; padding: 4px 12px; border-radius: 12px; font-weight: 500; letter-spacing: 0.04em; white-space: nowrap; margin-left: auto; align-self: center; }
+  .status.shipped { background: var(--brown-dark); color: var(--cream); }
+  .status.personal { background: var(--cream-dark); color: var(--brown-dark); border: 1px solid var(--border); }
+  .status.progress { background: var(--warm-white); color: var(--text-muted); border: 1px dashed var(--border); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0.75rem 0; }
+  .tag { padding: 4px 10px; background: var(--cream-dark); border-radius: 12px; font-size: 11px; color: var(--brown-mid); font-weight: 500; letter-spacing: 0.03em; }
+  .tag.highlight { background: var(--brown-dark); color: var(--cream); }
+
+  .impact { background: var(--cream-dark); border-left: 3px solid var(--brown-mid); padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; margin: 1rem 0; font-size: 13px; color: var(--text-secondary); }
+  .impact strong { color: var(--brown-dark); font-weight: 500; }
+
+  .info-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin: 1rem 0 0.25rem; }
+  .info-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); margin-bottom: 4px; }
+  .info-value { font-size: 13px; color: var(--text-secondary); }
+
+  .workflow-container { background: var(--cream); border-radius: 12px; padding: 1.5rem 1rem; margin: 1rem 0; overflow-x: auto; }
+  .workflow-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); margin-bottom: 1.25rem; text-align: center; }
+
+  p { font-size: 13px; color: var(--text-secondary); margin-bottom: 0.5rem; }
+  h3 { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 400; color: var(--brown-deep); margin: 1.1rem 0 0.4rem; }
+
+  [] { outline: none; border-radius: 4px; transition: background 0.15s; }
+  []:hover { background: rgba(196,168,130,0.12); }
+  []:focus { background: rgba(196,168,130,0.18); box-shadow: 0 0 0 2px rgba(139,107,71,0.25); }
+
+  .video-note { background: var(--cream-dark); border: 1.5px dashed var(--border); border-radius: 12px; padding: 1.25rem; text-align: center; margin: 1rem 0; font-size: 13px; color: var(--text-muted); }
+
+  .steps-visual { margin: 1rem 0; }
+  .vstep { display: flex; gap: 14px; position: relative; padding-bottom: 1.1rem; }
+  .vstep:last-child { padding-bottom: 0; }
+  .vstep::before { content: ''; position: absolute; left: 15px; top: 34px; bottom: 0; width: 1.5px; background: var(--border-light); }
+  .vstep:last-child::before { display: none; }
+  .vstep-icon { width: 32px; height: 32px; border-radius: 50%; background: var(--cream-dark); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px; color: var(--brown-dark); font-weight: 500; z-index: 1; }
+  .vstep:last-child .vstep-icon { background: var(--brown-dark); color: var(--cream); border-color: var(--brown-dark); }
+  .vstep-content { padding-top: 4px; }
+  .vstep-title { font-size: 13px; font-weight: 500; color: var(--text-main); margin-bottom: 2px; }
+  .vstep-desc { font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; }
+
+  .try-box { background: var(--cream-dark); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; text-align: center; margin: 1rem 0; }
+  .try-btn { display: inline-block; padding: 10px 24px; background: var(--brown-dark); color: var(--cream); border-radius: 24px; font-size: 13px; text-decoration: none; letter-spacing: 0.03em; transition: background 0.15s; }
+  .try-btn:hover { background: var(--brown-deep); }
+  .try-hint { font-size: 11px; color: var(--text-muted); margin-top: 0.75rem; }
+  .try-url { font-size: 12px; color: var(--brown-mid); background: var(--warm-white); border: 1px dashed var(--border); border-radius: 8px; padding: 6px 10px; margin-top: 6px; word-break: break-all; }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .toolbar, .save-btn, .edit-hint { display: none; }
+    .section { display: block !important; page-break-after: always; }
+  }
+  @media (max-width: 600px) {
+    .info-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body id="artifacts-component-root-html">
+<div class="portfolio">
+
+  <div class="header">
+    <div class="header-eyebrow">AI Portfolio</div>
+    <div class="header-name">Lakshmi Inturi</div>
+    <div class="header-sub">AI Automation · Business Analytics · LLM Applications</div>
+    <div class="header-tag">3 AI Artifacts</div>
+  </div>
+
+  <div class="toolbar">
+    <div class="nav">
+      <button class="nav-pill active" onclick="show('overview', this)">Overview</button>
+      <button class="nav-pill" onclick="show('artifact1', this)">Artifact 1 — Sales AI</button>
+      <button class="nav-pill" onclick="show('artifact2', this)">Artifact 2 — Brainstorm AI</button>
+      <button class="nav-pill" onclick="show('artifact3', this)">Artifact 3 — Spend Insights</button>
+      <button class="nav-pill" onclick="show('resume', this)">Resume</button>
+    </div>
+    
+    
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="section active" id="overview">
+    <div class="artifact-card">
+      <div class="artifact-body">
+        <p style="font-size:14px; color: var(--text-main); line-height:1.8; margin-bottom:0.5rem;">
+          I build AI tools that replace manual work with intelligent, automated systems. The three artifacts below span a fully coded sales intelligence platform, a conversational AI brainstorming partner, and an AI-powered spend analysis tool, each one an end-to-end workflow, not a demo.
+        </p>
+        <div class="info-row">
+          <div>
+            <div class="info-label">Background</div>
+            <div class="info-value">M.S. Business Analytics, ASU W. P. Carey · Dec 2025</div>
+          </div>
+          <div>
+            <div class="info-label">Focus</div>
+            <div class="info-value">AI automation, LLM applications, business process optimization</div>
+          </div>
+          <div>
+            <div class="info-label">Contact</div>
+            <div class="info-value">linturi1@asu.edu · (978) 496-5642</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="artifact-card">
+      <div class="artifact-header">
+        <div class="artifact-num">1</div>
+        <div>
+          <div class="artifact-title">AI Sales Intelligence Platform</div>
+          <div class="artifact-subtitle">Fully coded · Python + Groq + Apollo + Streamlit</div>
+        </div>
+        <div class="status shipped">Completed · Shipped</div>
+      </div>
+      <div class="artifact-body">
+        <p>End-to-end sales automation: lead discovery, AI research, pitch strategy, and personalized outreach, all in one deployed tool.</p>
+        <div class="impact"><strong>20+ hours/week saved</strong> · Deployed on Streamlit Cloud · 3-layer data architecture</div>
+      </div>
+    </div>
+
+    <div class="artifact-card">
+      <div class="artifact-header">
+        <div class="artifact-num">2</div>
+        <div>
+          <div class="artifact-title">AI Brainstorming Assistant</div>
+          <div class="artifact-subtitle">No-code · Botpress · Detailed system prompt design</div>
+        </div>
+        <div class="status personal">Completed · Using personally</div>
+      </div>
+      <div class="artifact-body">
+        <p>A conversational AI that brainstorms ideas with you honestly, it pushes back on weak ideas, validates strong ones against market reality, and never just agrees to agree.</p>
+      </div>
+    </div>
+
+    <div class="artifact-card">
+      <div class="artifact-header">
+        <div class="artifact-num">3</div>
+        <div>
+          <div class="artifact-title">AI Spend Insights Analyzer</div>
+          <div class="artifact-subtitle">Claude API + Python · Finance operations AI</div>
+        </div>
+        <div class="status progress">In progress</div>
+      </div>
+      <div class="artifact-body">
+        <p>Upload expense data, get AI-generated spend analysis, anomaly flags, and an executive summary, automating the manual review work finance teams do every month.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARTIFACT 1 -->
+  <div class="section" id="artifact1">
+    <div class="artifact-card">
+      <div class="artifact-header">
+        <div class="artifact-num">1</div>
+        <div>
+          <div class="artifact-title">AI Sales Intelligence Platform</div>
+          <div class="artifact-subtitle">Feb – Jun 2026 · Deployed on Streamlit Cloud</div>
+        </div>
+        <div class="status shipped">Completed · Shipped</div>
+      </div>
+      <div class="artifact-body">
+
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Groq / Llama 3.3 70B</span>
+          <span class="tag">Apollo.io API</span>
+          <span class="tag">Tavily API</span>
+          <span class="tag">Streamlit</span>
+          <span class="tag">GitHub CI/CD</span>
+        </div>
+
+        <div class="impact">
+          <strong>20+ hours/week eliminated,</strong>&nbsp;replaced manual sales research and outreach writing with a fully automated, AI-driven pipeline.
+        </div>
+
+        <h3>The problem</h3>
+        <p>The sales team spent hours each week manually researching prospects, qualifying leads, and writing outreach messages, one company at a time. There was no system. Everything was done by hand.</p>
+
+        <h3>What I built</h3>
+        <p>Two interconnected Streamlit apps deployed on Streamlit Cloud via GitHub. Tool 1 discovers leads. Tool 2 researches them, builds a pitch strategy, and writes outreach, with a built-in AI editing assistant that refines any message on command. Together they replace the full manual sales workflow.</p>
+
+        <div class="workflow-container">
+          <div class="workflow-title">End-to-end workflow</div>
+          <svg viewBox="0 0 620 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:620px;display:block;margin:auto;">
+            <text x="140" y="18" font-size="9" fill="#9B7B56" text-anchor="middle" letter-spacing="1.5" font-family="Inter,sans-serif">TOOL 1 — LEAD DISCOVERY</text>
+            <rect x="10" y="26" width="100" height="44" rx="8" fill="#EDE6D6" stroke="#C4A882" stroke-width="1"></rect>
+            <text x="60" y="44" font-size="10" fill="#5C3D1E" text-anchor="middle" font-family="Inter,sans-serif" font-weight="500">Set criteria</text>
+            <text x="60" y="57" font-size="9" fill="#9B7B56" text-anchor="middle" font-family="Inter,sans-serif">industry, size, signals</text>
+            <line x1="110" y1="48" x2="128" y2="48" stroke="#C4A882" stroke-width="1.5" marker-end="url(#arr)"></line>
+            <rect x="128" y="26" width="100" height="44" rx="8" fill="#EDE6D6" stroke="#C4A882" stroke-width="1"></rect>
+            <text x="178" y="44" font-size="10" fill="#5C3D1E" text-anchor="middle" font-family="Inter,sans-serif" font-weight="500">3-source search</text>
+            <text x="178" y="57" font-size="9" fill="#9B7B56" text-anchor="middle" font-family="Inter,sans-serif">Apollo · Tavily · AI</text>
+            <line x1="228" y1="48" x2="246" y2="48" stroke="#C4A882" stroke-width="1.5" marker-end="url(#arr)"></line>
+            <rect x="246" y="26" width="100" height="44" rx="8" fill="#EDE6D6" stroke="#C4A882" stroke-width="1"></rect>
+            <text x="296" y="44" font-size="10" fill="#5C3D1E" text-anchor="middle" font-family="Inter,sans-serif" font-weight="500">Ranked results</text>
+            <text x="296" y="57" font-size="9" fill="#9B7B56" text-anchor="middle" font-family="Inter,sans-serif">scored by fit</text>
+            <line x1="346" y1="48" x2="364" y2="48" stroke="#C4A882" stroke-width="1.5" marker-end="url(#arr)"></line>
+            <rect x="364" y="26" width="100" height="44" rx="8" fill="#5C3D1E" stroke="#5C3D1E" stroke-width="1"></rect>
+            <text x="414" y="44" font-size="10" fill="#F5F0E8" text-anchor="middle" font-family="Inter,sans-serif" font-weight="500">Export CSV</text>
+            <text x="414" y="57" font-size="9" fill="#C4A882" text-anchor="middle" font-family="Inter,sans-serif">feeds Tool 2</text>
+            <line x1="10" y1="88" x2="610" y2="88" stroke="#E8D9C4" stroke-width="1" stroke-dasharray="4,4"></line>
+            <text x="310" y="108" font-size="9" fill="#9B7B56" text-anchor="middle" letter-spacing="1.5" font-family="Inter,sans-serif">TOOL 2 — RESEARCH AND OUTREACH</text>
+            <rect x="10" y="118" width="130" height="54" rx="8" fill="#EDE6D6" stroke="#C4A882" stroke-width="1"></rect>
+            <text x="75" y="136" font-size="10" fill="#5C3D1E" text-anchor="middle" font-family="Inter,sans-serif" font-weight="500">Stage 1</text>
+            <text x="75" y="149" font-size="9" fill="#9B7B56" text-anchor="middle" font-family="Inter,sans-serif">Data gathering</text>
+            <text x="75" y="161" font-size="9" fill="#9B7B56" text-anchor="middle" font-family="Inter,sans-serif">Tavily + Google News</text>
+            <line x1="140" y1="145" x2="158" y2="145" stroke="#C4A882" stroke-width="1.5" marker-end="url(#arr)"></line>
+            <rect x="158" y="118" width="130" height="54" rx="8" fill="#EDE6D6" stroke="#C4A882" stroke-width="1"></rect>
+            <text x="223" y="136" font-size="10" fill="#5C3D1E" text-anchor="middle" font-family="Inter,sans-serif" font-weight="500">Stage 2</text>
+            <text x="223" y="149" font-size="9" fill="#9B7B56" text-anchor="middle" font-family="Inter,sans-serif">AI analysis</text>
+            <text x="223" y="161" font-size="9" fill="#9B7B56" text-anchor="middle" font-family="Inter,sans-serif">ICP match · pain points</text>
+            <line x1="288" y1="145" x2="306" y2="145" stroke="#C4A882" stroke-width="1.5" marker-end="url(#arr)"></line>
+            <rect x="306" y="118" width="130" height="54" rx="8" fill="#EDE6D6" stroke="#C4A882" stroke-width="1"></rect>
+            <text x="371" y="136" font-size="10" fill="#5C3D1E" text-anchor="middle" font-family="Inter,sans-serif" font-weight="500">Stage 3</text>
+            <text x="371" y="149" font-size="9" fill="#9B7B56" text-anchor="middle" font-family="Inter,sans-serif">Pitch strategy</text>
+            <text x="371" y="161" font-size="9" fill="#9B7B56" text-anchor="middle" font-family="Inter,sans-serif">angle · objections</text>
+            <line x1="436" y1="145" x2="454" y2="145" stroke="#C4A882" stroke-width="1.5" marker-end="url(#arr)"></line>
+            <rect x="454" y="118" width="130" height="54" rx="8" fill="#5C3D1E" stroke="#5C3D1E" stroke-width="1"></rect>
+            <text x="519" y="136" font-size="10" fill="#F5F0E8" text-anchor="middle" font-family="Inter,sans-serif" font-weight="500">Stage 4</text>
+            <text x="519" y="149" font-size="9" fill="#C4A882" text-anchor="middle" font-family="Inter,sans-serif">4 messages written</text>
+            <text x="519" y="161" font-size="9" fill="#C4A882" text-anchor="middle" font-family="Inter,sans-serif">DM · email · follow-up</text>
+            <line x1="519" y1="172" x2="519" y2="190" stroke="#C4A882" stroke-width="1.5" marker-end="url(#arr)"></line>
+            <rect x="404" y="192" width="180" height="40" rx="8" fill="#F5F0E8" stroke="#8B6B47" stroke-width="1.2" stroke-dasharray="3,3"></rect>
+            <text x="494" y="208" font-size="9.5" fill="#5C3D1E" text-anchor="middle" font-family="Inter,sans-serif" font-weight="500">AI editing assistant</text>
+            <text x="494" y="222" font-size="8.5" fill="#9B7B56" text-anchor="middle" font-family="Inter,sans-serif">shorter · more direct · formal · custom rewrite</text>
+            <text x="310" y="262" font-size="9" fill="#9B7B56" text-anchor="middle" letter-spacing="1.5" font-family="Inter,sans-serif">OUTPUTS PER COMPANY</text>
+            <rect x="10" y="272" width="88" height="38" rx="6" fill="#F5F0E8" stroke="#D4BFA0" stroke-width="1"></rect>
+            <text x="54" y="288" font-size="9" fill="#5C3D1E" text-anchor="middle" font-family="Inter,sans-serif" font-weight="500">Company intel</text>
+            <text x="54" y="301" font-size="8" fill="#9B7B56" text-anchor="middle" font-family="Inter,sans-serif">ICP fit · score</text>
+            <rect x="108" y="272" width="88" height="38" rx="6" fill="#F5F0E8" stroke="#D4BFA0" stroke-width="1"></rect>
+            <text x="152" y="288" font-size="9" fill="#5C3D1E" text-anchor="middle" font-family="Inter,sans-serif" font-weight="500">Pitch strategy</text>
+            <text x="152" y="301" font-size="8" fill="#9B7B56" text-anchor="middle" font-family="Inter,sans-serif">angle · objections</text>
+            <rect x="206" y="272" width="88" height="38" rx="6" fill="#F5F0E8" stroke="#D4BFA0" stroke-width="1"></rect>
+            <text x="250" y="288" font-size="9" fill="#5C3D1E" text-anchor="middle" font-family="Inter,sans-serif" font-weight="500">Contact targeting</text>
+            <text x="250" y="301" font-size="8" fill="#9B7B56" text-anchor="middle" font-family="Inter,sans-serif">roles · LinkedIn links</text>
+            <rect x="304" y="272" width="88" height="38" rx="6" fill="#F5F0E8" stroke="#D4BFA0" stroke-width="1"></rect>
+            <text x="348" y="288" font-size="9" fill="#5C3D1E" text-anchor="middle" font-family="Inter,sans-serif" font-weight="500">4 outreach msgs</text>
+            <text x="348" y="301" font-size="8" fill="#9B7B56" text-anchor="middle" font-family="Inter,sans-serif">company-specific</text>
+            <rect x="402" y="272" width="88" height="38" rx="6" fill="#5C3D1E" stroke="#5C3D1E" stroke-width="1"></rect>
+            <text x="446" y="288" font-size="9" fill="#F5F0E8" text-anchor="middle" font-family="Inter,sans-serif" font-weight="500">Lead tracker</text>
+            <text x="446" y="301" font-size="8" fill="#C4A882" text-anchor="middle" font-family="Inter,sans-serif">pipeline status</text>
+            <text x="310" y="343" font-size="9" fill="#9B7B56" text-anchor="middle" letter-spacing="1.5" font-family="Inter,sans-serif">DATA ACCURACY LAYER</text>
+            <rect x="10" y="352" width="180" height="28" rx="6" fill="#EDE6D6" stroke="#C4A882" stroke-width="1"></rect>
+            <text x="100" y="371" font-size="9" fill="#5C3D1E" text-anchor="middle" font-family="Inter,sans-serif">Free tier: ~75–85% accuracy</text>
+            <rect x="200" y="352" width="200" height="28" rx="6" fill="#5C3D1E" stroke="#5C3D1E" stroke-width="1"></rect>
+            <text x="300" y="371" font-size="9" fill="#F5F0E8" text-anchor="middle" font-family="Inter,sans-serif">Apollo paid: 90–95% accuracy</text>
+            <rect x="410" y="352" width="180" height="28" rx="6" fill="#EDE6D6" stroke="#C4A882" stroke-width="1"></rect>
+            <text x="500" y="371" font-size="9" fill="#5C3D1E" text-anchor="middle" font-family="Inter,sans-serif">GitHub CI/CD auto-deploy</text>
+            <defs>
+              <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L6,3 z" fill="#C4A882"></path>
+              </marker>
+            </defs>
+          </svg>
+        </div>
+
+        <h3>The AI editing assistant</h3>
+        <p>After the four outreach messages are generated, a built-in AI chatbot lets the rep refine any individual message instantly, quick buttons for "Shorter," "More direct," "More formal," and "Add detail," plus a free-text instruction field where they can type anything and the AI rewrites the message on the spot. Human judgment stays in the loop; the AI does the rewriting.</p>
+
+        <h3>Why it matters</h3>
+        <p>This is what applied AI delivery looks like end-to-end: understanding a team's real workflow, designing a multi-stage agentic solution around it, iterating on prompts and system instructions until outputs were reliable enough to trust, and supporting the people who used it daily. The architecture — multi-source data, chained AI stages, structured outputs, human-in-the-loop review — is the same pattern behind most production AI systems, whatever the domain.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARTIFACT 2 -->
+  <div class="section" id="artifact2">
+    <div class="artifact-card">
+      <div class="artifact-header">
+        <div class="artifact-num">2</div>
+        <div>
+          <div class="artifact-title">AI Brainstorming Assistant</div>
+          <div class="artifact-subtitle">Botpress (no-code) · Built with extensive prompt engineering and testing</div>
+        </div>
+        <div class="status personal">Completed · Using personally</div>
+      </div>
+      <div class="artifact-body">
+
+        <div class="tags">
+          <span class="tag">Botpress</span>
+          <span class="tag">No-code</span>
+          <span class="tag">Prompt engineering</span>
+          <span class="tag">Conversational AI</span>
+          <span class="tag">Hallucination testing</span>
+        </div>
+
+        <div class="try-box">
+          <a id="tryLink" class="try-btn" href="https://cdn.botpress.cloud/webchat/v3.6/shareable.html?configUrl=https://files.bpcontent.cloud/2026/06/17/02/20260617023413-OTV295L1.json" target="_blank" rel="noopener">Try it yourself — bring an idea →</a>
+          
+          
+        </div>
+
+        <h3>What it does</h3>
+        <p>A conversational AI that brainstorms ideas with you the way a sharp, honest colleague would. Bring it an idea and it tells you what might work and what won't, with reasons. It doesn't agree with everything you say. If an idea has a weak spot, it says so directly. If you come empty-handed, it can generate ideas from scratch, then stress-test them with you. And if you're wondering whether your idea would survive in the market, it gives you a straight assessment.</p>
+
+        <h3>How it works</h3>
+        <p>It's a chatbot built on Botpress, powered by a carefully engineered system prompt that defines exactly how it should behave: how to challenge ideas constructively, when to push back, what tone to hold, and, critically, what it should never do. The behavior wasn't right on the first try. It took many rounds of trial and error, testing edge cases, and refining the prompt until the assistant was reliable. It's been specifically tested against hallucination, it doesn't invent facts to sound agreeable.</p>
+
+        <h3>The impact</h3>
+        <p>Anyone can walk in with a half-formed thought and walk out with a developed, pressure-tested idea. It compresses what would normally take a brainstorming session with multiple people into a single honest conversation, and unlike most AI chat experiences, it optimizes for being right, not for being pleasant.</p>
+
+        <h3>Why it matters</h3>
+        <p>The hard part of this build wasn't the platform, it was the behavioral design: shaping how an AI responds through system instructions alone, and rigorously testing it against hallucination and over-agreement. Any AI that people rely on for decisions carries exactly these risks — an assistant that flatters instead of flags erodes trust fast. This artifact shows I can engineer AI behavior at the prompt and system level, and test it until it holds.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARTIFACT 3 -->
+  <div class="section" id="artifact3">
+    <div class="artifact-card">
+      <div class="artifact-header">
+        <div class="artifact-num">3</div>
+        <div>
+          <div class="artifact-title">AI Spend Insights Analyzer</div>
+          <div class="artifact-subtitle">Claude API + Python · Finance operations AI</div>
+        </div>
+        <div class="status progress">In progress</div>
+      </div>
+      <div class="artifact-body">
+
+        <div class="tags">
+          <span class="tag">Claude API</span>
+          <span class="tag">Python</span>
+          <span class="tag">Finance AI</span>
+          <span class="tag">Expense analysis</span>
+          <span class="tag">Anomaly detection</span>
+        </div>
+
+        <h3>The problem it solves</h3>
+        <p>Finance teams manually review expense reports to find anomalies, categorize spend, and write summaries for leadership. This tool automates all three steps, upload a CSV of transactions, get AI-generated analysis back in seconds.</p>
+
+        <h3>How it works</h3>
+        <div class="steps-visual">
+          <div class="vstep">
+            <div class="vstep-icon">1</div>
+            <div class="vstep-content">
+              <div class="vstep-title">Upload</div>
+              <div class="vstep-desc">User uploads a CSV of expense transactions, any format, any size.</div>
+            </div>
+          </div>
+          <div class="vstep">
+            <div class="vstep-icon">2</div>
+            <div class="vstep-content">
+              <div class="vstep-title">Parse &amp; structure</div>
+              <div class="vstep-desc">Python reads and structures the data, computes totals by category, vendor, and time period.</div>
+            </div>
+          </div>
+          <div class="vstep">
+            <div class="vstep-icon">3</div>
+            <div class="vstep-content">
+              <div class="vstep-title">AI analysis</div>
+              <div class="vstep-desc">Claude API identifies anomalies, flags unusual spend patterns, and spots duplicate or out-of-policy transactions.</div>
+            </div>
+          </div>
+          <div class="vstep">
+            <div class="vstep-icon">4</div>
+            <div class="vstep-content">
+              <div class="vstep-title">Executive summary</div>
+              <div class="vstep-desc">AI writes a leadership-ready summary with specific findings and recommended actions.</div>
+            </div>
+          </div>
+          <div class="vstep">
+            <div class="vstep-icon">✓</div>
+            <div class="vstep-content">
+              <div class="vstep-title">Structured report</div>
+              <div class="vstep-desc">Category breakdown, anomaly flags, and suggested actions, delivered in one clean output.</div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Why it matters</h3>
+        <p>This build demonstrates something applied AI work demands constantly: entering an unfamiliar domain, understanding its workflows and stakes, and translating AI capability into a practical tool the people there would actually trust. Every team has its own version of this — its own data, its own judgment calls, its own concerns about AI — and designing inside that context is how adoption actually happens.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+
+
+
+  <!-- RESUME -->
+  <div class="section" id="resume">
+    <div class="artifact-card">
+      <div class="artifact-header">
+        <div>
+          <div class="artifact-title">Lakshmi Inturi</div>
+          <div class="artifact-subtitle">(978) 496-5642 · linturi1@asu.edu · Tempe, AZ</div>
+        </div>
+      </div>
+      <div class="artifact-body">
+
+        <h3>Summary</h3>
+        <p>Business Analytics graduate with experience in data analysis, AI automation, and business process optimization. Skilled in SQL, Python, and advanced Excel for data-driven decision-making and reporting. Hands-on experience building AI agents, LLM-based applications, and end-to-end automation workflows that drive measurable efficiency gains.</p>
+
+        <h3>Technical Skills</h3>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">Salesforce</span><span class="tag">n8n</span><span class="tag">Zapier</span><span class="tag">Botpress</span><span class="tag">OpenAI API</span><span class="tag">Groq API</span><span class="tag">Claude API</span><span class="tag">LangChain</span><span class="tag">Streamlit</span><span class="tag">Prompt Engineering</span><span class="tag">AI Agent Development</span><span class="tag">Excel</span><span class="tag">Jira</span><span class="tag">Confluence</span>
+        </div>
+
+        <h3>Work Experience</h3>
+        <p><strong>Research Assistant — Arizona State University</strong> · Feb 2026 – Present<br>
+        Building and testing AI agents to automate business processes using LLMs; developing LLM-based applications and optimizing performance through prompt engineering; conducting structured experiments on ML models and documenting findings in research reports.</p>
+        <p><strong>Sales Analyst Intern — Foundree42</strong> · Feb 2026 – Jun 2026<br>
+        Designed and deployed an end-to-end AI-powered sales automation platform (Python, Groq, Apollo, Tavily, Streamlit), reducing manual research and outreach effort by 20+ hours per week; authored case studies and stakeholder documentation; resolved sales process bottlenecks through data-driven analysis.</p>
+        <p><strong>Business Analyst Aide — Arizona State University</strong> · Oct 2025 – Dec 2025<br>
+        Analyzed operational datasets to identify inconsistencies; performed data validation and reconciliation; developed Excel-based analytical models and dashboards to improve performance visibility.</p>
+        <p><strong>Sales &amp; Business Operations Associate — Soran Kids Foundation (NGO)</strong> · Jun 2023 – Jun 2024<br>
+        Managed Salesforce-based operational and financial records; resolved record discrepancies; developed standardized reporting templates; analyzed campaign and donation data for performance trends.</p>
+
+        <h3>Academic Projects</h3>
+        <p><strong>Capstone — Vizitech</strong> · Modeled five pricing strategies via Excel-based financial and scenario analysis; recommended a subscription model with projected revenue growth from $2.9M to $7.9M.</p>
+        <p><strong>Netflix — Content Strategy Optimization</strong> · Queried large datasets with SQL; analyzed engagement metrics in Python (Pandas, NumPy); translated findings into business recommendations.</p>
+
+        <h3>Education</h3>
+        <p><strong>Arizona State University, W. P. Carey School of Business</strong> — M.S. in Business Analytics · Jan 2025 – Dec 2025</p>
+        <p><strong>Uttaranchal University, School of Management</strong> — B.B.A. in Finance · Aug 2021 – Apr 2024</p>
+      </div>
+    </div>
+  </div>
+
+<script>
+  function show(id, btn) {
+    document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('active'); });
+    document.querySelectorAll('.nav-pill').forEach(function(p) { p.classList.remove('active'); });
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body></html>
